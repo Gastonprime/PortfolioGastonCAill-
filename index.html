@@ -1,0 +1,449 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portfolio Gaston Caillé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F3EF; --ink:#0E0E0E; --mute:#8A8A85; --line:rgba(14,14,14,.16);
+  --red:#D0021B;                       /* seul accent, utilisé en détails */
+  --m:clamp(16px,2.2vw,32px);          /* marge extérieure */
+  --g:clamp(12px,1.6vw,24px);          /* gouttière */
+  --sans:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --mono:'DM Mono',ui-monospace,Menlo,monospace;
+}
+*,*:before,*:after{box-sizing:border-box}
+*{margin:0}
+:where(*:not(:root)){padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* ——— détails typographiques ——— */
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.cross{display:inline-block;width:9px;height:9px;position:relative;margin-right:8px;vertical-align:middle}
+.cross:before,.cross:after{content:"";position:absolute;background:var(--red)}
+.cross:before{left:4px;top:0;width:1px;height:9px}.cross:after{top:4px;left:0;height:1px;width:9px}
+.wrap{padding:0 var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g)}
+.rule{height:1px;background:var(--line);margin:0 var(--m)}
+
+/* ——— header ——— */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) var(--m) 14px;mix-blend-mode:difference;color:#fff}
+header a{font-size:12px;font-weight:500;letter-spacing:.02em}
+header nav{display:flex;gap:28px}
+header a.on:after{content:"";display:block;height:1px;background:currentColor;margin-top:2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:80%;letter-spacing:.01em;text-transform:uppercase}
+.brand .logo{width:26px;height:26px;border-radius:50%;overflow:hidden;flex:none;position:relative}
+.brand .logo img{filter:invert(1)}
+.brand .logo img:not([src]){display:none}
+
+/* ——— placeholder image ——— */
+.ph{position:relative;background:#E4E3DE;overflow:hidden}
+.ph img{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.ph .tag{position:absolute;left:10px;bottom:8px;color:var(--mute)}
+a:hover .ph img{transform:scale(1.035)}
+.ph.dark{background:#1B1B1A}.ph.dark .tag{color:#777}
+
+/* ——— transitions de page ——— */
+#app{transition:opacity .22s ease}
+.rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+.rv.pre{opacity:0;transform:translateY(24px)}
+
+/* ——— accueil : hero ——— */
+.hero{position:relative;padding:calc(64px + env(safe-area-inset-top,0px)) 0 clamp(40px,6vw,90px)}
+.hero .top{display:flex;justify-content:space-between;gap:16px;padding:0 var(--m);margin-bottom:clamp(6px,1.2vw,18px)}
+.hero .top>div{display:flex;flex-direction:column;gap:4px}.hero .top .r{text-align:right}
+.hero h1{padding:0 var(--m);font-size:clamp(56px,17vw,300px);line-height:.82;font-weight:800;font-stretch:68%;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 span{display:block}.hero h1 span+span{text-align:right}
+.car{margin-top:clamp(18px,2.6vw,40px);height:clamp(240px,38svh,520px);overflow:hidden}
+.car-track{display:flex;height:100%;width:max-content;animation:car 80s linear infinite}
+.car-track:hover{animation-play-state:paused}
+.car a{flex:none;height:100%;margin-right:var(--g)}
+.car img{display:block;width:auto;height:100%;max-width:none}
+@keyframes car{to{transform:translateX(-50%)}}
+
+/* intro */
+.intro{padding:clamp(80px,12vw,180px) 0 clamp(80px,10vw,160px)}
+.intro p{grid-column:6/13;font-size:clamp(22px,2.6vw,40px);line-height:1.12;font-weight:500;font-stretch:90%;letter-spacing:-.015em}
+.intro .lab{grid-column:1/4}
+.intro .small{grid-column:6/10;margin-top:36px;color:var(--mute);max-width:46ch}
+
+/* titres de section */
+.sec-h{display:flex;align-items:baseline;gap:18px;padding:0 var(--m);margin-bottom:28px}
+.sec-h h2{font-size:clamp(28px,3.4vw,52px);font-weight:700;font-stretch:78%;letter-spacing:-.01em;line-height:1;text-transform:uppercase}
+.sec-h .n{margin-left:2px;color:var(--red)}
+.sec-h a{margin-left:auto;display:inline-flex;gap:8px;align-items:center;font-size:12px;border-bottom:1px solid var(--ink);padding-bottom:1px}
+
+/* travaux : grille asymétrique */
+.works{padding-bottom:clamp(70px,9vw,140px)}
+.works .grid{row-gap:clamp(40px,6vw,96px)}
+.card .cap{display:flex;justify-content:space-between;gap:16px;margin-top:10px}
+.card .cap b{font-weight:600;font-size:14px}
+.card .cap span{color:var(--mute);font-size:12px}
+.w1{grid-column:1/8}.w2{grid-column:9/13;margin-top:18vw}
+.w3{grid-column:2/6}.w4{grid-column:7/13}
+.w5{grid-column:1/5}.w6{grid-column:6/13;margin-top:6vw}
+.w7{grid-column:4/9}.w8{grid-column:8/12;margin-top:6vw}
+
+/* interlude plein cadre */
+.band{height:min(78svh,760px);margin:0 var(--m) clamp(70px,9vw,140px);position:relative}
+.band .over{position:absolute;left:20px;bottom:18px;color:#fff;mix-blend-mode:difference;z-index:2}
+.band .over.r{left:auto;right:20px}
+
+/* atelier / process */
+.atelier{padding-bottom:clamp(70px,9vw,140px)}
+.atelier .grid{row-gap:var(--g)}
+.a1{grid-column:1/5}.a2{grid-column:5/9}.a3{grid-column:9/13}
+
+/* identité : bande de 4 */
+.ident .intro2{padding:0 var(--m);margin-bottom:36px}
+.ident .intro2 .grid>div:first-child{grid-column:1/6}
+.ident .intro2 .grid>div:last-child{grid-column:8/13}
+.ident .intro2 p+p{margin-top:12px;color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);padding:0 var(--m);margin-bottom:clamp(70px,9vw,140px)}
+.strip .ph:nth-child(odd){aspect-ratio:3/4}.strip .ph:nth-child(even){aspect-ratio:3/4;margin-top:48px}
+
+/* terrain de jeu */
+.play{padding-bottom:clamp(90px,10vw,160px)}
+.p1{grid-column:1/7}.p2{grid-column:8/13;margin-top:10vw}
+
+/* ——— pied de page ——— */
+footer{padding:clamp(60px,7vw,110px) var(--m) 22px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);margin-bottom:clamp(60px,9vw,150px)}
+footer .cols>div{display:flex;flex-direction:column;gap:6px}
+footer .c1{grid-column:1/5}.c2{grid-column:7/9}.c3{grid-column:9/11}.c4{grid-column:11/13}
+footer a:hover{color:var(--red)}
+footer .big{font-size:clamp(60px,19.6vw,360px);line-height:.74;font-weight:800;font-stretch:62%;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;margin-left:-.02em;display:flex;align-items:flex-start}
+footer .big sup{font-size:.14em;font-stretch:100%;font-weight:600;margin-top:.1em;margin-left:.05em;letter-spacing:0}
+footer .legal{display:flex;justify-content:space-between;margin-top:22px}
+
+/* ——— pages intérieures ——— */
+.page{padding-top:clamp(110px,14vw,200px)}
+.page-title{padding:0 var(--m);margin-bottom:clamp(40px,6vw,90px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.page-title h1{font-size:clamp(56px,13vw,220px);line-height:.8;font-weight:800;font-stretch:66%;text-transform:uppercase;letter-spacing:-.01em}
+.page-title .count{padding-bottom:.6vw}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:0 var(--m);margin-bottom:28px}
+.filters button{font:inherit;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--ink);transition:.2s}
+.filters button:hover{border-color:var(--ink)}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.list{padding:0 var(--m) 120px}
+.row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);align-items:center;padding:14px 0;border-top:1px solid var(--line);position:relative;transition:padding .4s cubic-bezier(.2,.7,.1,1)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .i{grid-column:1/2}.row .t{grid-column:2/8;font-size:clamp(22px,3vw,44px);font-weight:600;font-stretch:80%;letter-spacing:-.01em;text-transform:uppercase;line-height:1}
+.row .c{grid-column:8/11}.row .y{grid-column:11/12}.row .ar{grid-column:12/13;text-align:right}
+.row:hover{padding-left:14px}.row:hover .t{color:var(--red)}
+.row .thumb{position:fixed;width:230px;aspect-ratio:3/4;pointer-events:none;opacity:0;transform:scale(.92) rotate(-2deg);transition:opacity .25s,transform .35s;z-index:40;overflow:hidden;background:#E4E3DE}
+.row .thumb.s{opacity:1;transform:none}
+
+.grid-all{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);row-gap:48px;padding:0 var(--m) 120px}
+.grid-all .card:nth-child(3n+1){grid-column:span 5}
+.grid-all .card:nth-child(3n+2){grid-column:span 4;margin-top:9vw}
+.grid-all .card:nth-child(3n+3){grid-column:span 3}
+.view{display:flex;gap:18px;margin-left:auto}
+.view button{background:none;border:0;font:inherit;font-family:var(--mono);font-size:11px;text-transform:uppercase;cursor:pointer;color:var(--mute);padding:0 0 2px}
+.view button.on{color:var(--ink);border-bottom:1px solid var(--ink)}
+
+/* détail projet */
+.proj-head{padding:0 var(--m);margin-bottom:36px}
+.proj-head h1{font-size:clamp(48px,11vw,190px);line-height:.82;font-weight:800;font-stretch:66%;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:clamp(30px,4vw,60px)}
+.facts{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);row-gap:20px;border-top:1px solid var(--line);padding-top:14px}
+.facts>div{grid-column:span 2}.facts .desc{grid-column:7/13}
+.facts .desc p{font-size:clamp(17px,1.5vw,22px);line-height:1.25;font-weight:500;font-stretch:92%}
+.facts .desc p+p{margin-top:12px;font-size:15px;color:var(--mute);font-weight:400}
+.facts .desc p.mono{font-size:11px}
+.facts b{display:block;font-weight:500;margin-top:3px}
+.vid{margin:40px var(--m) 0;aspect-ratio:16/9;background:var(--ink)}.vid iframe{width:100%;height:100%;border:0;display:block}.vlink{margin:12px var(--m) 0}.vlink a{border-bottom:1px solid currentColor}
+.shots{padding:0 var(--m);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);row-gap:clamp(24px,4vw,64px);margin-top:40px;align-items:start}
+.s-full{grid-column:1/13}.s-wide{grid-column:2/12}.s-l{grid-column:1/7}.s-r{grid-column:7/13;margin-top:10vw}.s-c{grid-column:4/10}
+.nextp{display:block;padding:clamp(70px,9vw,140px) var(--m);margin-top:clamp(60px,8vw,120px);border-top:1px solid var(--line)}
+.nextp b{display:block;font-size:clamp(48px,11vw,190px);line-height:.85;font-weight:800;font-stretch:66%;text-transform:uppercase;letter-spacing:-.01em;margin-top:14px;transition:color .3s}
+.nextp:hover b{color:var(--red)}
+
+/* à propos / contact */
+.about{padding:0 var(--m) 120px}
+.about .grid{row-gap:56px}
+.about .pic{grid-column:1/6;aspect-ratio:3/4}
+.about .txt{grid-column:7/13}
+.about .txt p.lead{font-size:clamp(22px,2.4vw,36px);line-height:1.12;font-weight:500;font-stretch:90%;letter-spacing:-.015em;margin-bottom:26px}
+.about .txt p{color:#3a3a38;margin-bottom:14px;max-width:56ch}
+.about .txt p.lead{color:var(--ink)}
+.dl{display:grid;grid-template-columns:140px 1fr;border-top:1px solid var(--line);margin-top:34px}
+.dl>*{padding:11px 0;border-bottom:1px solid var(--line)}
+.dl dt{color:var(--mute)}
+
+.contact{padding:0 var(--m) 140px}
+.contact .mail{display:block;font-size:clamp(34px,8vw,140px);line-height:.95;font-weight:700;font-stretch:72%;letter-spacing:-.015em;text-transform:uppercase;margin:20px 0 60px;word-break:break-word}
+.contact .mail:hover{color:var(--red)}
+.contact .copy{display:inline-block;width:auto;background:none;color:var(--ink);border:1px solid var(--ink);padding:9px 16px;margin:-30px 0 56px;grid-column:auto}
+.contact .tel{display:inline-block;margin:-30px 0 56px 18px;padding:9px 0}
+.contact .copy:hover{background:var(--ink);color:var(--paper)}
+.contact form{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);row-gap:22px}
+.contact label{grid-column:span 6;display:flex;flex-direction:column;gap:6px}
+.contact label.f{grid-column:1/13}
+.contact input,.contact textarea{font:inherit;font-size:18px;background:none;border:0;border-bottom:1px solid var(--ink);padding:8px 0;outline:none;color:var(--ink);resize:none;border-radius:0}
+.contact input:focus,.contact textarea:focus{border-color:var(--red)}
+.contact button{grid-column:1/5;font:inherit;font-weight:600;background:var(--ink);color:var(--paper);border:0;padding:16px 22px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;transition:background .25s}
+.contact button:hover{background:var(--red)}
+
+@media (max-width:820px){
+  header nav{gap:16px}
+  .intro .lab{grid-column:1/13;margin-bottom:18px}.intro p,.intro .small{grid-column:1/13}
+  .w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.p1,.p2,.a1,.a2,.a3{grid-column:1/13;margin-top:0}
+  .a1,.a2,.a3{grid-column:span 6}.a1{grid-column:1/13}
+  .strip{grid-template-columns:1fr 1fr}.strip .ph:nth-child(even){margin-top:0}
+  .ident .intro2 .grid>div{grid-column:1/13!important;margin-bottom:14px}
+  footer .c1{grid-column:1/13;margin-bottom:28px}.c2,.c3,.c4{grid-column:span 4}
+  .row .t{grid-column:2/13}.row .c,.row .y,.row .ar{display:none}
+  .row .thumb{display:none}
+  .grid-all .card:nth-child(n){grid-column:1/13;margin-top:0}
+  .facts>div{grid-column:span 6}.facts .desc{grid-column:1/13}
+  .shots>*{grid-column:1/13!important;margin-top:0!important}
+  .about .pic,.about .txt{grid-column:1/13}
+  .contact label{grid-column:1/13}.contact button{grid-column:1/13}
+}
+@media (prefers-reduced-motion:reduce){.car{overflow-x:auto}*{animation:none!important;transition:none!important}.rv.pre{opacity:1;transform:none}}
+</style>
+
+<header>
+  <a href="#" class="brand"><span class="logo"><img src="images/logo.png" alt="" onerror="this.removeAttribute('src')"></span>Gaston Caillé</a>
+  <nav id="nav">
+    <a href="#projets" data-r="projets">Projets</a>
+    <a href="#a-propos" data-r="a-propos">À propos</a>
+    <a href="#contact" data-r="contact">Contact</a>
+  </nav>
+</header>
+<main id="app"></main>
+
+<script>
+/* ============================================================
+   CONTENU — tout se modifie ici
+   Les images sont lues dans le dossier /images (voir README).
+   ============================================================ */
+const ME = {
+  name:['Gaston','Caillé'], role:'Designer graphique', city:'Nantes, France', year:'2026',
+  mail:'gaston.caille56@gmail.com', tel:'06 15 43 54 27', insta:'@gaston.design',
+  intro:"Designer graphique formé à l’école et en dehors. Je travaille entre rap, skate et culture de rue : affiches, identités, textile et sérigraphie.",
+  intro2:"Fondateur de Club C, une marque de vêtements indépendante créée en 2022."
+};
+
+const P = [
+ {id:'grunt', title:'Grünt — Le défi des affiches', cat:'Affiche', year:'2026', role:'Direction artistique, collage', tools:'Photoshop, Illustrator',
+  desc:["Grünt est un défi que je me suis lancé. J’écoute beaucoup de rap, et surtout les sessions Grünt : à chaque nouvel invité, je me donne pour règle de dessiner son affiche le temps que dure son passage.","Le résultat se construit vite, à l’instinct, entre collage, trame et typographie. Je publie chaque affiche sur mon compte Instagram consacré au design."],
+  imgs:['grunt-48.jpg','grunt-68.jpg','grunt-52.jpg']},
+ {id:'la-haine', title:'La Haine — Générique', cat:'Motion design', year:'2026', role:'Direction artistique, animation', tools:'Papier découpé, stop motion, montage', video:'x8t57KpUHss',
+  desc:["Je réimagine le générique de La Haine, le film de Mathieu Kassovitz, entièrement en papier découpé. Chaque personnage, chaque immeuble, jusqu’à la voiture de police, est découpé à la main puis animé image par image.","Une palette resserrée de gris, de noir et de rouge, avec quelques fenêtres jaunes qui s’allument dans la nuit : la tension du film, avec la matière du papier."],
+  imgs:['la-haine-3.jpg','la-haine-1.jpg','la-haine-2.jpg']},
+ {id:'affiches', title:'Affiches pour le kiff', cat:'Affiche', year:'2026', role:'Création, collage', tools:'Photoshop',
+  desc:["Des affiches faites sans commande, juste pour le plaisir : un exercice libre de collage et de typographie, entre portrait en trame rouge et fausse affiche de film.","Un terrain pour tester des idées que je réutilise ensuite dans mes projets."],
+  imgs:['grunt-rouge.jpg','affiche-tony-hawk.jpg']},
+ {id:'club-c', title:'Club C', cat:'Textile · Marque', year:'Depuis 2022', role:'Fondateur, direction artistique', tools:'Illustrator, Photoshop, sérigraphie',
+  desc:["Club C est ma marque de vêtements indépendante, créée en 2022. Elle réunit deux mondes qui m’ont construit, le skate et la musique, et sert à faire passer ma culture et ma passion à travers des pièces que je dessine et fais imprimer moi-même.","Une seconde collection, en bleu et en noir, s’inspire de La Haine, le film de Mathieu Kassovitz : un hommage à un film qui a marqué ma façon de regarder la rue."],
+  imgs:['clubc-tee-bleu.jpg','clubc-tee-noir.jpg','clubc-tee-blanc.jpg','clubc-etiquette.jpg','clubc-vinyle.jpg','clubc-signature.jpg','clubc-logo-cable.jpg']},
+ {id:'malestroit', title:'Malestroit Roller Hockey', cat:'Textile', year:'2025', role:'Création, déclinaisons', tools:'Illustrator',
+  desc:["Imaginer le tee-shirt de champion de Bretagne pour le club de roller hockey de Malestroit. Un projet qui a vraiment vu le jour : mes maquettes ont ensuite été reprises et retravaillées par l’imprimerie avant la production.","Devant, le blason du club surmonte l’inscription. Dans le dos, la carte de la région, ses drapeaux et le diable de l’équipe."],
+  imgs:['malestroit-mockup.jpg','malestroit-planche.jpg']},
+ {id:'la-mennais', title:'La Mennais 2024–2025', cat:'Textile', year:'2024–2025', role:'Illustration, mise en page', tools:'Photoshop',
+  desc:["Concevoir le pull du lycée La Mennais, à Ploërmel, pour l’année 2024-2025.","Au dos, une vue du centre-ville en noir et blanc très contrasté, placée sous un grand titre, pour que les élèves portent un morceau de leur ville."],
+  imgs:['la-mennais-hoodie.jpg']},
+ {id:'prevention', title:'Campagne de prévention', cat:'Affiche', year:'2025', role:'Concept, retouche', tools:'Photoshop',
+  desc:["Pendant un workshop de graphisme, le sujet était de dénoncer la malbouffe avec une affiche de prévention.","J’ai retourné les codes de la publicité alimentaire : un burger dont la moitié est un crâne sous film plastique, des burgers rangés comme des gélules dans une plaquette de médicaments."],
+  imgs:['prevention-1.jpg','prevention-2.jpg']},
+ {id:'kikk', title:'KIKK Festival', cat:'Identité', year:'2026', role:'Identité, affiche, print, web', tools:'Illustrator, InDesign, Photoshop, Figma',
+  desc:["Un projet d’école : repenser l’identité visuelle du KIKK Festival, à Namur en Belgique, un rendez-vous autour de l’art, des sciences et des technologies. Le travail part du logotype et va jusqu’à la page d’accueil du site.","Le brief demandait un ensemble complet : une vingtaine de pistes de logos, une affiche 60×80, un flyer A5, un dépliant programme, des goodies sérigraphiés en une ou deux couleurs et une maquette Figma de la home. Le tout était présenté en mini-scénographie photographiée en studio, avec un dossier qui raconte la démarche."],
+  imgs:['kikk-affiche-violet.jpg','kikk-site.jpg','kikk-depliant-info.jpg','kikk-programme-bleu.jpg','kikk-programme-vert.jpg','kikk-affiche-vif.jpg','kikk-affiche-vert.jpg','kikk-affiche-bleu.jpg','kikk-affiche-noir.jpg']},
+ {id:'london-school-of-sailing', title:'London School of Sailing', cat:'Identité', year:'2025', role:'Logotype, signalétique', tools:'Illustrator',
+  desc:["Refonte de l’identité d’une école de voile : un nouveau logotype et un logo pour l’école.","Pour obtenir une marque forte, je me suis inspiré des logotypes amérindiens et j’ai dessiné ma propre signalétique, des pictogrammes qui racontent d’eux-mêmes les gestes et les objets de la voile."],
+  imgs:['london-logo.jpg','london-pictos.jpg']},
+ {id:'serigraphie', title:'Atelier sérigraphie', cat:'Sérigraphie', year:'2025', role:'Dessin, insolation, tirage', tools:'Écrans, encres',
+  desc:["Je me suis formé à la sérigraphie à l’école et en dehors. Je sais donc utiliser le matériel et mener une impression de bout en bout : de l’écran à l’encrage, jusqu’au tirage.","Ici, une série de petits tirages en rose et gris, mise à sécher à l’atelier."],
+  imgs:['serigraphie.jpg']},
+ {id:'graffiti', title:'Graffiti', cat:'Street', year:'2025/2026', role:'Lettrage', tools:'Aérosol',
+  desc:["Je m’exerce aussi dans la rue, avec le graffiti. Une pratique controversée, mais qui reste pour moi essentielle à la vie d’une ville.","C’est un terrain d’entraînement pour le lettrage, la composition à grande échelle et la rapidité d’exécution."],
+  imgs:['graffiti-mur.jpg','graffiti-container.jpg','graffiti-parking.jpg','graffiti-barriere.jpg']},
+ {id:'peinture', title:'Peinture', cat:'Peinture', year:'2026', role:'Acrylique sur toile', tools:'Acrylique', desc:["La peinture est pour moi un loisir léger, que je pratique à côté de mes projets graphiques, sans chercher à aller plus loin."], imgs:['peinture.jpg']},
+];
+const ORDER=['grunt','club-c','kikk','la-haine','london-school-of-sailing','graffiti','prevention','la-mennais','malestroit','serigraphie','peinture','affiches'];const _O=['grunt','club-c','kikk','london-school-of-sailing','graffiti','prevention','la-mennais','malestroit','serigraphie','peinture'];
+P.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+const DIM={"affiche-tony-hawk.jpg": 0.707, "clubc-etiquette.jpg": 0.7273, "clubc-logo-cable.jpg": 0.9938, "clubc-lookbook.jpg": 0.6664, "clubc-signature.jpg": 2.0906, "clubc-tee-blanc.jpg": 1.7771, "clubc-tee-bleu.jpg": 1.1813, "clubc-tee-noir.jpg": 1.1812, "clubc-vinyle.jpg": 1.0, "graffiti-barriere.jpg": 0.5622, "graffiti-container.jpg": 1.3333, "graffiti-mur.jpg": 0.5623, "graffiti-parking.jpg": 0.75, "grunt-48.jpg": 0.7067, "grunt-52.jpg": 0.7052, "grunt-68.jpg": 0.7063, "grunt-rouge.jpg": 0.7073, "illustration-voiture.jpg": 1.5051, "kikk-affiche-bleu.jpg": 0.7044, "kikk-affiche-noir.jpg": 0.7044, "kikk-affiche-vert.jpg": 0.7072, "kikk-affiche-vif.jpg": 0.707, "kikk-affiche-violet.jpg": 0.7072, "kikk-depliant-info.jpg": 0.7072, "kikk-depliant-recto.jpg": 0.7072, "kikk-programme-bleu.jpg": 0.7044, "kikk-programme-vert.jpg": 0.7044, "kikk-site.jpg": 1.7778, "la-haine-1.jpg": 1.7628, "la-haine-2.jpg": 1.7843, "la-haine-3.jpg": 1.7799, "la-mennais-hoodie.jpg": 0.7481, "logo-hero.jpg": 1.0079, "logo.png": 1.0076, "london-logo.jpg": 1.4565, "london-pictos.jpg": 1.7102, "malestroit-mockup.jpg": 1.7502, "malestroit-planche.jpg": 0.7068, "peinture.jpg": 0.5623, "portrait.jpg": 0.6664, "prevention-1.jpg": 0.705, "prevention-2.jpg": 0.705, "serigraphie.jpg": 0.5623, "tony-hawk.jpg": 0.7073};
+const SMALL=['london-logo.jpg','london-pictos.jpg'];
+const CAR=[['grunt-68.jpg','grunt'],['kikk-affiche-violet.jpg','kikk'],['grunt-rouge.jpg','affiches'],['kikk-affiche-vert.jpg','kikk'],['prevention-1.jpg','prevention'],['grunt-52.jpg','grunt'],['kikk-affiche-bleu.jpg','kikk'],['prevention-2.jpg','prevention'],['grunt-48.jpg','grunt']];
+const R=f=>DIM[f]||1.33;
+const LOREM = ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+ "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia."];
+
+/* ============================================================ */
+const $=s=>document.querySelector(s), app=$('#app');
+const pad=n=>String(n+1).padStart(2,'0');
+const byId=id=>P.find(p=>p.id===id);
+const ph=(file,ratio,cls='')=>`<div class="ph ${cls}" style="aspect-ratio:${ratio||R(file)}"><img src="images/${file}" alt="" loading="lazy" onerror="this.remove()"></div>`;
+const card=(p,ratio,cls='')=>`<a class="card rv ${cls}" href="#projet-${p.id}">${ph(p.cover||p.imgs[0],ratio)}<div class="cap"><b>${p.title}</b><span>${p.cat} — ${p.year}</span></div></a>`;
+const cross='<i class="cross"></i>';
+
+const footer=()=>`<footer>
+  <div class="cols">
+    <div class="c1"><span class="mono mute">Disponible pour</span><span style="font-size:20px;font-weight:500;font-stretch:90%;max-width:22ch;line-height:1.1">Projets d’identité, affiches, textile &amp; direction artistique.</span></div>
+    <div class="c2 mono"><span class="mute">Index</span><a href="#projets">Projets</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></div>
+    <div class="c3 mono"><span class="mute">Réseaux</span><a href="https://www.instagram.com/gaston.design/" target="_blank" rel="noopener">@gaston.design</a><a href="https://www.linkedin.com/search/results/people/?keywords=Gaston%20Caill%C3%A9" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="c4 mono"><span class="mute">Écrire</span><a href="mailto:${ME.mail}">${ME.mail}</a><span>${ME.tel}</span><span>${ME.city}</span></div>
+  </div>
+  <div class="big"><span>${ME.name[1]}</span><sup>©</sup></div>
+  <div class="legal mono mute"><span>© ${ME.year} ${ME.name.join(' ')}. Tous droits réservés.</span><a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">Haut de page ↑</a></div>
+</footer>`;
+
+/* ——— pages ——— */
+const carItems=dup=>CAR.map(([f,id])=>`<a href="#projet-${id}"${dup?' tabindex="-1" aria-hidden="true"':''}><img src="images/${f}" alt="" style="aspect-ratio:${R(f)}" onerror="this.parentNode.remove()"></a>`).join('');
+const home=()=>`
+<section class="hero">
+  <div class="top mono"><div><span>${cross}${ME.role}</span><span class="mute">Portfolio ${ME.year}</span></div><div class="r"><span>${ME.city}</span><span class="mute">Disponible — Freelance</span></div></div>
+  <h1><span>${ME.name[0]}</span><span>${ME.name[1]}</span></h1>
+  <div class="car" aria-label="Sélection d’affiches"><div class="car-track">${carItems()}${carItems(true)}</div></div>
+</section>
+
+<section class="intro wrap"><div class="grid">
+  <div class="lab mono">${cross}Profil</div>
+  <p class="rv">${ME.intro}</p>
+  <p class="small rv">${ME.intro2}</p>
+</div></section>
+
+<section class="works">
+  <div class="sec-h"><h2>Mes travaux</h2><span class="mono n">(${String(P.length).padStart(2,'0')})</span><a href="#projets" class="mono">Voir tout →</a></div>
+  <div class="grid wrap">
+    ${card(byId('grunt'),'4/5','w1')}${card(byId('club-c'),'1/1','w2')}
+    ${card(byId('kikk'),'4/5','w3')}${card(byId('la-haine'),'16/9','w4')}
+    ${card(byId('prevention'),'4/5','w5')}${card(byId('malestroit'),'16/11','w6')}
+    ${card(byId('la-mennais'),undefined,'w7')}${card(byId('london-school-of-sailing'),'3/2','w8')}
+  </div>
+</section>
+
+<div class="band ph dark rv"><img src="images/graffiti-mur.jpg" alt="" style="object-position:50% 33%" onerror="this.remove()">
+  <span class="over mono">${cross}Hors cadre</span><span class="over r mono">Rue / Atelier / Écran</span></div>
+
+<section class="atelier">
+  <div class="sec-h"><h2>Atelier</h2><span class="mono n">(03)</span><a href="#projets" class="mono">Process →</a></div>
+  <div class="grid wrap">
+    <a class="a1 card rv" href="#projet-peinture">${ph('peinture.jpg','4/5')}<div class="cap"><b>Peinture</b><span>Acrylique</span></div></a>
+    <a class="a2 card rv" href="#projet-serigraphie">${ph('serigraphie.jpg','4/5')}<div class="cap"><b>Sérigraphie</b><span>Tirages</span></div></a>
+    <a class="a3 card rv" href="#projet-graffiti">${ph('graffiti-container.jpg','4/5')}<div class="cap"><b>Graffiti</b><span>Lettrage</span></div></a>
+  </div>
+</section>
+
+<section class="ident">
+  <div class="sec-h"><h2>Identité affirmée</h2><span class="mono n">(04)</span><a href="#projet-kikk" class="mono">KIKK Festival →</a></div>
+  <div class="intro2"><div class="grid"><div class="mono mute">${cross}Approche</div>
+    <div><p class="rv" style="font-size:18px;line-height:1.25;font-weight:500">Une même trame de points, déclinée en quatre palettes pour l’affiche du KIKK Festival. La structure reste, l’ambiance change.</p><p class="rv">Une identité assez souple pour vivre sur l’affiche, le flyer, le dépliant et l’écran.</p></div></div></div>
+  <div class="strip">
+    ${ph('kikk-affiche-violet.jpg','3/4')}${ph('kikk-affiche-vif.jpg','3/4')}${ph('kikk-affiche-vert.jpg','3/4')}${ph('kikk-affiche-bleu.jpg','3/4')}
+  </div>
+</section>
+
+${footer()}`;
+
+let mode='liste', filter='Tous';
+const cats=()=>['Tous',...new Set(P.map(p=>p.cat.split(' · ')[0]))];
+const projets=()=>{
+  const items=P.filter(p=>filter==='Tous'||p.cat.startsWith(filter));
+  const body=mode==='liste'
+   ? `<div class="list">${items.map((p)=>`<a class="row" href="#projet-${p.id}" data-img="${p.cover||p.imgs[0]}"><span class="i mono mute">${pad(P.indexOf(p))}</span><span class="t">${p.title}</span><span class="c mono">${p.cat}</span><span class="y mono mute">${p.year}</span><span class="ar">↗</span></a>`).join('')}</div>`
+   : `<div class="grid-all">${items.map(p=>card(p)).join('')}</div>`;
+  return `<section class="page">
+   <div class="page-title"><h1>Projets</h1><span class="count mono mute">(${String(items.length).padStart(2,'0')})</span></div>
+   <div class="filters">${cats().map(c=>`<button data-f="${c}" class="${c===filter?'on':''}">${c}</button>`).join('')}
+     <span class="view"><button data-m="liste" class="${mode==='liste'?'on':''}">Liste</button><button data-m="grille" class="${mode==='grille'?'on':''}">Grille</button></span></div>
+   ${body}</section>${footer()}`;
+};
+
+const shots=p=>{let pc=0;return p.imgs.map((f,k)=>{const r=R(f);let c;
+  if(SMALL.includes(f)) c='s-c';
+  else if(r>1.2) c=k===0?'s-full':'s-wide';
+  else if(p.imgs.length===1) c='s-c';
+  else c=(pc++%2===0)?'s-l':'s-r';
+  return ph(f,null,c)}).join('')};
+const projet=id=>{
+  const i=P.findIndex(p=>p.id===id); if(i<0) return home();
+  const p=P[i], n=P[(i+1)%P.length];
+  return `<section class="page">
+   <div class="proj-head"><div class="mono mute" style="margin-bottom:18px"><a href="#projets">← Projets</a> &nbsp;/&nbsp; ${pad(i)}</div>
+    <h1>${p.title}</h1>
+    <div class="facts">
+      <div class="mono"><span class="mute">Année</span><b>${p.year}</b></div>
+      <div class="mono"><span class="mute">Catégorie</span><b>${p.cat}</b></div>
+      <div class="mono"><span class="mute">Rôle</span><b>${p.role}</b></div>
+      <div class="desc">${(p.desc||LOREM).map(t=>`<p>${t}</p>`).join('')}<p class="mono" style="margin-top:18px">Outils — ${p.tools}</p></div>
+    </div></div>
+   ${p.video?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${p.video}" title="${p.title}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="mono vlink"><a href="https://youtu.be/${p.video}" target="_blank" rel="noopener">Voir sur YouTube ↗</a></p>`:''}<div class="shots">${shots(p)}</div>
+   <a class="nextp" href="#projet-${n.id}"><span class="mono mute">Projet suivant — ${pad((i+1)%P.length)}</span><b>${n.title} →</b></a>
+  </section>${footer()}`;
+};
+
+const about=()=>`<section class="page">
+  <div class="page-title"><h1>À propos</h1><span class="count mono mute">${cross}${ME.year}</span></div>
+  <div class="about"><div class="grid">
+    <div class="pic ph">${`<img src="images/portrait.jpg" alt="Portrait" style="object-position:50% 18%" onerror="this.remove()">`}</div>
+    <div class="txt">
+      <p class="lead">${ME.intro}</p>
+      <p>Étudiant en design graphique, je suis animé par la curiosité et l’envie d’explorer différents univers créatifs. Je m’intéresse particulièrement à l’image, à la typographie, à l’édition et à la culture visuelle.</p><p>Mon approche mélange influences rétro, minimalisme et expérimentation graphique. J’aime rechercher des références, jouer avec les formes et les compositions, détourner les images et développer des identités visuelles qui racontent une histoire. Toujours à la recherche de nouvelles idées, j’aime expérimenter et sortir des approches conventionnelles.</p>
+      <dl class="dl mono">
+        <dt>Disciplines</dt><dd>Identité visuelle, affiche, édition, textile</dd>
+        <dt>Outils</dt><dd>Photoshop, Illustrator, InDesign, sérigraphie</dd>
+        <dt>Formation</dt><dd>Master en design graphique, 2e année — École de design Nantes Atlantique</dd>
+        <dt>Expérience</dt><dd>Club C, marque de vêtements (projet personnel) — Manutentionnaire, usine de bois (2 mois)</dd>
+        <dt>Localisation</dt><dd>${ME.city}</dd>
+      </dl>
+    </div></div></div>${footer()}</section>`;
+
+const contact=()=>`<section class="page">
+  <div class="page-title"><h1>Contact</h1><span class="count mono mute">${cross}Réponse sous 48 h</span></div>
+  <div class="contact">
+    <span class="mono mute">Un projet ? Une idée ?</span>
+    <a class="mail" href="mailto:${ME.mail}">${ME.mail}</a>
+    <button type="button" class="copy mono" id="copy">Copier l’adresse</button><a class="tel mono" href="tel:+33615435427">${ME.tel}</a>
+    <form onsubmit="event.preventDefault();location.href='mailto:${ME.mail}?subject='+encodeURIComponent('Projet — '+this.nom.value)+'&body='+encodeURIComponent(this.msg.value)">
+      <label><span class="mono mute">Nom</span><input name="nom" required></label>
+      <label><span class="mono mute">E-mail</span><input name="mail" type="email" required></label>
+      <label class="f"><span class="mono mute">Message</span><textarea name="msg" rows="4" required></textarea></label>
+      <button class="mono"><span>Envoyer</span><span>→</span></button>
+    </form></div>${footer()}</section>`;
+
+/* ——— routeur + transitions ——— */
+const routes={'':home,'projets':projets,'a-propos':about,'contact':contact};
+function render(){
+  const h=location.hash.replace(/^#/,''), pj=h.startsWith('projet-'), r=pj?'projet':h, arg=pj?h.slice(7):'';
+  app.innerHTML = r==='projet' ? projet(arg) : (routes[r]||home)();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r||(r==='projet'&&a.dataset.r==='projets')));
+  scrollTo(0,0); bind();
+  document.title=(r==='projet'&&byId(arg)?byId(arg).title+' — ':'')+ME.name.join(' ')+' — '+ME.role;
+}
+let first=true;
+function go(){
+  if(first){first=false;render();return}
+  app.style.opacity=0;
+  setTimeout(()=>{render();app.style.opacity=1},230);
+}
+addEventListener('hashchange',go); go();
+
+function bind(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.95){el.classList.add('pre');io.observe(el)}});
+  const cp=document.getElementById('copy');
+  if(cp) cp.onclick=()=>{const t=ME.mail,ok=()=>cp.textContent='Adresse copiée';
+    try{navigator.clipboard.writeText(t).then(ok,()=>{cp.textContent=t})}catch(e){cp.textContent=t}};
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render()});
+  /* aperçu au survol dans la liste */
+  document.querySelectorAll('.row').forEach(r=>{
+    const t=document.createElement('div');t.className='thumb';
+    t.innerHTML=`<img src="images/${r.dataset.img}" alt="" onerror="this.remove()">`;r.appendChild(t);
+    r.onmousemove=e=>{t.style.left=(e.clientX+28)+'px';t.style.top=(e.clientY-150)+'px';t.classList.add('s')};
+    r.onmouseleave=()=>t.classList.remove('s');
+  });
+}
+</script>
+
+
+</body></html>
